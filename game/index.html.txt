@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tides — Spot the Difference</title>
+<meta name="description" content="Twin Tides: an original offline spot-the-difference game. Two near-identical pictures, rising difficulty, hints, combos and time pressure.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-label="Twin Tides spot the difference game">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Tides</h1>
+        <p id="level-name">Harbor Dawn</p>
+      </div>
+    </div>
+
+    <div class="hud-stat" id="remaining-box" title="Differences still hiding">
+      <span class="hud-label">Still hiding</span>
+      <span class="hud-big"><span id="remaining">5</span><span class="hud-of" id="remaining-of">/ 5</span></span>
+    </div>
+
+    <div class="hud-stat" title="Time left">
+      <span class="hud-label">Time</span>
+      <span class="hud-value" id="timer">2:30</span>
+      <span class="time-bar"><span id="time-fill"></span></span>
+    </div>
+
+    <div class="hud-stat" title="Score">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="score">0</span>
+      <span class="hud-sub" id="combo">combo ×1</span>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint <span id="hints-left">3</span></button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="Two pictures. Click a difference in either picture.">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Picture A</span><span class="panel-note">the original</span></figcaption>
+      <div class="panel" id="panel-a">
+        <canvas id="canvas-a" width="560" height="420" tabindex="0"
+          aria-label="Picture A. Use arrow keys to move the ring, Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+
+    <div id="versus" aria-hidden="true">
+      <span id="found-dots"></span>
+      <span class="versus-word">spot<br>the<br>difference</span>
+    </div>
+
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-b">Picture B</span><span class="panel-note">the twin — something changed</span></figcaption>
+      <div class="panel" id="panel-b">
+        <canvas id="canvas-b" width="560" height="420" tabindex="0"
+          aria-label="Picture B. Use arrow keys to move the ring, Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <p id="overlay-kicker">Twin Tides</p>
+        <h2 id="overlay-title">Two pictures. One liar.</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-buttons"></div>
+        <p id="overlay-keys">Click either picture · Arrow keys + Enter also work · H hint · P pause · R restart · M mute</p>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="score-pop" aria-hidden="true"></div>
+  </section>
+
+  <footer id="foot">
+    <span id="progress-label">Level 1 of 6</span>
+    <span id="level-pips" aria-hidden="true"></span>
+    <span id="mistakes-label">Mistakes 0 · wrong clicks cost 5 seconds</span>
+    <span class="foot-keys">Mouse or keyboard — every difference can be marked on either picture.</span>
+  </footer>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
